@@ -26,21 +26,7 @@ partial class StorekeeperStockForm
         stockGrid.Columns.Add("Available", "Доступно");
         stockGrid.Columns.Add("Min", "Минимум");
         stockGrid.Columns.Add("Status", "Статус");
-        stockGrid.Rows.Add("WT-019", "Вода питьевая 19 л", "Центральный", "120", "36", "84", "50", "Достаточно");
-        stockGrid.Rows.Add("WT-005", "Вода питьевая 5 л", "Центральный", "160", "34", "126", "40", "Достаточно");
-        stockGrid.Rows.Add("AC-001", "Помпа механическая", "Центральный", "20", "8", "12", "10", "Низкий остаток");
-        stockGrid.Rows.Add("WT-019", "Вода питьевая 19 л", "Северный", "80", "0", "80", "20", "Достаточно");
-        stockGrid.Rows.Add("WT-005", "Вода питьевая 5 л", "Северный", "120", "0", "120", "30", "Достаточно");
-        stockGrid.Rows.Add("AC-001", "Помпа механическая", "Северный", "15", "0", "15", "5", "Достаточно");
-        stockGrid.Rows.Add("WT-019", "Вода питьевая 19 л", "Приморский", "60", "0", "60", "15", "Достаточно");
-        stockGrid.Rows.Add("WT-005", "Вода питьевая 5 л", "Приморский", "90", "0", "90", "25", "Достаточно");
-        stockGrid.Rows.Add("AC-001", "Помпа механическая", "Приморский", "10", "0", "10", "5", "Достаточно");
-        foreach (DataGridViewRow r in stockGrid.Rows)
-        {
-            r.Tag = new[] { r.Cells[0].Value?.ToString()!, r.Cells[1].Value?.ToString()! };
-            if (r.Cells[7].Value?.ToString() == "Низкий остаток")
-                r.DefaultCellStyle.ForeColor = UITheme.Danger;
-        }
+        // Mock stock rows removed: this grid must be populated from the database.
 
         lowStockButton = UITheme.CreateButton("Низкие остатки", false, 140);
         lowStockButton.Click += lowStockButton_Click;
