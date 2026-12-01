@@ -1,0 +1,67 @@
+WaterRoute — проект и отчётность к сдаче
+========================================
+
+Что внутри
+----------
+WaterRoute\         — исходный код приложения (WinForms, .NET 10, MySQL):
+                      Forms, Controls, Services, Infrastructure, Models,
+                      Database (6 SQL-файлов), Docs, WaterRoute.slnx, CHANGES.md.
+WaterRouteTester\   — тестовый проект xUnit (31 тест) + WaterRouteTester.slnx,
+                      который открывает сразу оба проекта.
+Готовая_сборка\     — опубликованное приложение (Release, win-x64):
+                      WaterRoute.exe + appsettings.json. Можно запускать без Visual Studio.
+Документы\          — WaterRoute_Тестирование.xlsx (21 тест-кейс, 2 прогона,
+                      17 баг-репортов) и Отчёт…docx (11 страниц, скриншоты «до/после»).
+Скриншоты\          — снимки экранов до и после исправлений.
+
+Как запустить готовое приложение
+--------------------------------
+1. Установлен .NET 10 Desktop Runtime (или SDK) — на машине разработки уже есть.
+2. MySQL 8.0, база waterroute развёрнута (см. ниже).
+3. Открыть Готовая_сборка\appsettings.json и указать свои параметры:
+      "Server": "localhost", "Port": 3306, "Database": "waterroute",
+      "UserId": "root", "Password": "ваш_пароль", "SslMode": false
+   Если MySQL на другом порту (например, 3307) — поменять Port.
+4. Запустить Готовая_сборка\WaterRoute.exe.
+
+Демо-учётные записи (пароль у всех — password123):
+   admin@water.test      — администратор
+   disp@water.test       — диспетчер
+   wh@water.test         — кладовщик
+   courier1@water.test   — курьер
+   client1@water.test    — клиент
+
+Как развернуть базу данных
+--------------------------
+Создать пустую БД и импортировать по порядку (MySQL 8.0):
+   CREATE DATABASE waterroute CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+
+   mysql -u root -p waterroute < WaterRoute\Database\schema.sql
+   mysql -u root -p waterroute < WaterRoute\Database\seed.sql
+   mysql -u root -p waterroute < WaterRoute\Database\procedures.sql
+   mysql -u root -p waterroute < WaterRoute\Database\triggers.sql
+   mysql -u root -p waterroute < WaterRoute\Database\patch_001_auth.sql
+   mysql -u root -p waterroute < WaterRoute\Database\patch_002_admin.sql
+
+В папке Database ровно шесть файлов — это и есть полный экспорт БД.
+Порядок импорта также описан в WaterRoute\Database\README_FIXES.txt.
+
+Как открыть исходники
+---------------------
+Visual Studio → открыть WaterRouteTester\WaterRouteTester.slnx — в решении будут
+оба проекта (приложение и тесты). Либо WaterRoute\WaterRoute.slnx — только приложение.
+Сборка: dotnet build WaterRoute\WaterRoute.csproj
+Тесты:  dotnet test WaterRouteTester\WaterRouteTester\WaterRouteTester.csproj
+        (ожидаемый результат: 31 пройден, 0 провалено)
+
+Что приложить к сдаче
+---------------------
+- Приложение: папка WaterRoute (исходники) или Готовая_сборка (exe).
+- Тесты: WaterRouteTester (31 тест, все проходят).
+- Тест-кейсы и баг-репорты: Документы\WaterRoute_Тестирование.xlsx.
+- Отчёт: Документы\Отчёт_WaterRoute_Тестирование_и_исправление_дефектов.docx.
+- База: WaterRoute\Database (6 файлов).
+- Список исправлений: WaterRoute\CHANGES.md.
+
+Примечание: в архиве нет папок bin/obj/.vs — они создаются при сборке.
+Готовая сборка уже содержит нужные библиотеки, включая SkiaSharp для карты.
